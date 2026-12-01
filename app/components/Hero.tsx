@@ -1,15 +1,42 @@
 "use client";
 
-import Image from "next/image";
+import { getImageProps } from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { ChevronDown } from "lucide-react";
 
+// PC用画像
 import hero1 from "@/public/image/heros/hero_01.webp";
 import hero2 from "@/public/image/heros/hero_02.webp";
 import hero3 from "@/public/image/heros/hero_03.webp";
 import hero4 from "@/public/image/heros/hero_04.webp";
 
-const heroImages = [hero1, hero2, hero3, hero4];
+// スマートフォン用画像
+import hero1Mobile from "@/public/image/heros/hero_01_mobile.webp";
+import hero2Mobile from "@/public/image/heros/hero_02_mobile.webp";
+import hero3Mobile from "@/public/image/heros/hero_03_mobile.webp";
+import hero4Mobile from "@/public/image/heros/hero_04_mobile.webp";
+
+const heroImages = [
+  { desktop: hero1, mobile: hero1Mobile },
+  { desktop: hero2, mobile: hero2Mobile },
+  { desktop: hero3, mobile: hero3Mobile },
+  { desktop: hero4, mobile: hero4Mobile },
+];
+
+const heroImageProps = heroImages.map((image) => {
+  const { props: desktopProps } = getImageProps({
+    src: image.desktop,
+    alt: "",
+    fill: true,
+    sizes: "100vw",
+    quality: 75,
+  });
+
+  return {
+    desktopProps,
+    mobileSrc: image.mobile.src,
+  };
+});
 const chars = ["和", "太", "鼓", "早", "春", "の", "陣"];
 
 const SLIDE_DURATION = 5000;
@@ -105,20 +132,27 @@ export function Hero() {
     >
       {/* 背景スライドショー */}
       <div className="absolute inset-0">
-        {heroImages.map((image, index) => (
-          <Image
-            key={index}
-            src={image}
-            alt=""
-            fill
-            sizes="100vw"
-            priority={index === 0}
-            className={`
-              object-cover
-              transition-opacity duration-1000
-              ${index === current ? "opacity-80" : "opacity-0"}
-            `}
-          />
+        {heroImageProps.map((image, index) => (
+          <picture key={index}>
+            {/* スマートフォン用 */}
+            <source
+              media="(max-width: 767px)"
+              srcSet={image.mobileSrc}
+            />
+
+            {/* PC・タブレット用 */}
+            <img
+              {...image.desktopProps}
+              loading={index === 0 ? "eager" : "lazy"}
+              fetchPriority={index === 0 ? "high" : "low"}
+              decoding="async"
+              className={`
+                object-cover
+                transition-opacity duration-1000
+                ${index === current ? "opacity-80" : "opacity-0"}
+              `}
+            />
+          </picture>
         ))}
       </div>
 
