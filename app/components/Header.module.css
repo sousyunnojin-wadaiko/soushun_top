@@ -93,22 +93,22 @@
   padding: 24px;
 
   background: rgb(0 0 0 / 80%);
+
+  transform: translateX(100%);
+
+  transition:
+    transform 300ms ease-in-out,
+    display 300ms allow-discrete;
 }
 
 .mobileMenu.visible {
   display: flex;
-  animation: menuSlideIn 300ms ease-in-out;
+  transform: translateX(0);
 }
 
-/* メニューのスライドアニメーション */
-
-@keyframes menuSlideIn {
-  from {
+@starting-style {
+  .mobileMenu.visible {
     transform: translateX(100%);
-  }
-
-  to {
-    transform: translateX(0);
   }
 }
 
@@ -119,11 +119,8 @@
 
 @media (prefers-reduced-motion: reduce) {
   .header,
-  .menuButton span {
+  .menuButton span,
+  .mobileMenu {
     transition: none;
-  }
-
-  .mobileMenu.visible {
-    animation: none;
   }
 }
