@@ -97,6 +97,19 @@
 
 .mobileMenu.visible {
   display: flex;
+  animation: menuSlideIn 300ms ease-in-out;
+}
+
+/* メニューのスライドアニメーション */
+
+@keyframes menuSlideIn {
+  from {
+    transform: translateX(100%);
+  }
+
+  to {
+    transform: translateX(0);
+  }
 }
 
 @media (min-width: 1110px) {
@@ -106,8 +119,11 @@
 
 @media (prefers-reduced-motion: reduce) {
   .header,
-  .menuButton span,
-  .mobileMenu {
+  .menuButton span {
     transition: none;
+  }
+
+  .mobileMenu.visible {
+    animation: none;
   }
 }
