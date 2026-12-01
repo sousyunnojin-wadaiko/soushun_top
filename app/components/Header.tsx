@@ -14,11 +14,15 @@ const menuItems = [
 const DESKTOP_MEDIA_QUERY = "(min-width: 1110px)";
 const SCROLL_THRESHOLD = 20;
 
+type MenuState = "closed" | "open" | "closing";
+
 export function Header() {
   const [isScrolled, setIsScrolled] = useState(false);
-  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const [menuState, setMenuState] = useState<MenuState>("closed");
 
-  // スクロール位置によるヘッダー背景の変更
+  const isMobileMenuOpen = menuState === "open";
+
+  // スクロール位置による背景色の変更
   useEffect(() => {
     const handleScroll = () => {
       setIsScrolled(window.scrollY > SCROLL_THRESHOLD);
@@ -35,12 +39,13 @@ export function Header() {
     };
   }, []);
 
-  // PC表示に切り替わったらモバイルメニューを閉じる
+  // PC表示に切り替わった場合はメニューを閉じる
   useEffect(() => {
     const mediaQuery = window.matchMedia(DESKTOP_MEDIA_QUERY);
+
     const handleChange = (event: MediaQueryListEvent) => {
       if (event.matches) {
-        setIsMobileMenuOpen(false);
+        setMenuState("closed");
       }
     };
 
@@ -51,20 +56,33 @@ export function Header() {
     };
   }, []);
 
+  // メニューを閉じる
+  const closeMenu = () => {
+    setMenuState((prev) => {
+      return prev === "open" ? "closing" : prev;
+    });
+  };
+
+  // メニューの開閉
+  const toggleMenu = () => {
+    setMenuState((prev) => {
+      return prev === "open" ? "closing" : "open";
+    });
+  };
+
   return (
     <header
       id="header"
       className={`${styles.header} ${
-        isScrolled || isMobileMenuOpen ? styles.solid : ""
+        isScrolled || menuState !== "closed"
+          ? styles.solid
+          : ""
       }`}
     >
       <div className={styles.inner}>
         {/* ロゴ */}
         <div className={styles.logo}>
-          <a
-            href="#top"
-            onClick={() => setIsMobileMenuOpen(false)}
-          >
+          <a href="#top" onClick={closeMenu}>
             和太鼓 早春の陣
           </a>
         </div>
@@ -87,9 +105,7 @@ export function Header() {
           className={`${styles.menuButton} ${
             isMobileMenuOpen ? styles.open : ""
           }`}
-          onClick={() => {
-            setIsMobileMenuOpen((prev) => !prev);
-          }}
+          onClick={toggleMenu}
           aria-controls="mobile-menu"
           aria-expanded={isMobileMenuOpen}
           aria-label={
@@ -110,8 +126,19 @@ export function Header() {
         aria-label="モバイルナビゲーション"
         aria-hidden={!isMobileMenuOpen}
         className={`${styles.mobileMenu} ${
-          isMobileMenuOpen ? styles.visible : ""
+          menuState === "open"
+            ? styles.visible
+            : menuState === "closing"
+              ? styles.closing
+              : ""
         }`}
+        onAnimationEnd={(event) => {
+          if (event.target !== event.currentTarget) return;
+
+          setMenuState((prev) =>
+            prev === "closing" ? "closed" : prev
+          );
+        }}
       >
         {menuItems.map((item) => (
           <a
