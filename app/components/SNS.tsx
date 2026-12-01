@@ -1,7 +1,7 @@
 "use client";
 
 import Script from "next/script";
-import { useCallback, useEffect } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 
 declare global {
   interface Window {
@@ -25,6 +25,32 @@ type SNSProps = {
 };
 
 export function SNS({ instagramUrl, xUrl }: SNSProps) {
+  const sectionRef = useRef<HTMLElement | null>(null);
+  const [shouldLoad, setShouldLoad] = useState(false);
+
+  useEffect(() => {
+    const section = sectionRef.current;
+
+    if (!section) return;
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setShouldLoad(true);
+          observer.disconnect();
+        }
+      },
+      {
+        rootMargin: "300px",
+        threshold: 0,
+      }
+    );
+
+    observer.observe(section);
+
+    return () => observer.disconnect();
+  }, []);
+  
   const processInstagramEmbed = useCallback(() => {
     window.instgrm?.Embeds?.process();
   }, []);
@@ -37,21 +63,18 @@ export function SNS({ instagramUrl, xUrl }: SNSProps) {
   }, []);
 
   useEffect(() => {
+    if (!shouldLoad) return;
     processInstagramEmbed();
-  }, [instagramUrl, processInstagramEmbed]);
+  }, [shouldLoad, instagramUrl, processInstagramEmbed]);
 
   useEffect(() => {
+    if (!shouldLoad) return;
     processXEmbed();
-  }, [xUrl, processXEmbed]);
-
-  // useEffect(() => {
-  //   if (window.instgrm?.Embeds) {
-  //     window.instgrm.Embeds.process();
-  //   }
-  // }, []);
+  }, [shouldLoad, xUrl, processXEmbed]);
 
   return (
     <section
+      ref={sectionRef}
       id="sns"
       className="relative overflow-hidden py-20 px-4 md:px-8"
     >
@@ -60,6 +83,8 @@ export function SNS({ instagramUrl, xUrl }: SNSProps) {
         src="/image/cloudLeft.webp"
         alt=""
         aria-hidden="true"
+        loading="lazy"
+        decoding="async"
         className="
           absolute top-0 left-0 z-10 w-[80px] md:w-[300px]
           pointer-events-none select-none
@@ -71,6 +96,8 @@ export function SNS({ instagramUrl, xUrl }: SNSProps) {
         src="/image/cloudRight.webp"
         alt=""
         aria-hidden="true"
+        loading="lazy"
+        decoding="async"
         className="
           absolute top-0 right-0 z-10 w-[100px] md:w-[400px]
           pointer-events-none select-none
@@ -82,6 +109,8 @@ export function SNS({ instagramUrl, xUrl }: SNSProps) {
         src="/image/underimage.webp"
         alt=""
         aria-hidden="true"
+        loading="lazy"
+        decoding="async"
         className="absolute bottom-0 left-0 z-0 w-full pointer-events-none select-none"
       />
 
@@ -138,13 +167,13 @@ export function SNS({ instagramUrl, xUrl }: SNSProps) {
                 Instagramの投稿を見る
               </a>
             </blockquote>
-            <Script
-              src="https://www.instagram.com/embed.js"
-              strategy="afterInteractive"
-              onLoad={() => {
-                window.instgrm?.Embeds?.process();
-              }}
-            />
+            {shouldLoad && (
+              <Script
+                src="https://www.instagram.com/embed.js"
+                strategy="afterInteractive"
+                onReady={processInstagramEmbed}
+              />
+            )}
           </div>
 
           {/* X */}
@@ -164,22 +193,27 @@ export function SNS({ instagramUrl, xUrl }: SNSProps) {
                 </a>
               </div>
             </div>
-            <blockquote
-              className="twitter-tweet"
-              data-lang="ja"
-            >
-              <a
-                href={xUrl}
-                target="_blank"
-                rel="noopener noreferrer"
+            <div id="x-post-container">
+              <blockquote
+                className="twitter-tweet"
+                data-lang="ja"
               >
-                Xの投稿を見る
-              </a>
-            </blockquote>
-            <Script
-              src="https://platform.twitter.com/widgets.js"
-              strategy="afterInteractive"
-            />
+                <a
+                  href={xUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Xの投稿を見る
+                </a>
+              </blockquote>
+            </div>
+            {shouldLoad && (
+              <Script
+                src="https://platform.twitter.com/widgets.js"
+                strategy="afterInteractive"
+                onReady={processXEmbed}
+              />
+            )}
           </div>
         </div>
       </div>

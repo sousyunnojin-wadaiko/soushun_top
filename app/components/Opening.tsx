@@ -3,45 +3,48 @@
 import { useEffect, useState } from 'react';
 import logo from '@/public/image/sousyun_logo.svg';
 
-type Props = {
-  onFinish: () => void;
-};
+const DISPLAY_DURATION = 3000;
+const FADE_DURATION = 700;
 
-export function Opening({ onFinish }: Props) {
+export function Opening() {
   const [visible, setVisible] = useState(true);
+  const [mounted, setMounted] = useState(true);
 
   useEffect(() => {
-    const timer = setTimeout(() => {
+    const fadeTimer = setTimeout(() => {
       setVisible(false);
+    }, DISPLAY_DURATION);
 
-      const finishTimer = setTimeout(() => {
-        onFinish();
-      }, 0);
+    const finishTimer = setTimeout(() => {
+      setMounted(false);
+    }, DISPLAY_DURATION + FADE_DURATION);
 
-      return () => clearTimeout(finishTimer);
-    }, 3000);
+    return () => {
+      clearTimeout(fadeTimer);
+      clearTimeout(finishTimer);
+    };
+  }, []);
 
-    return () => clearTimeout(timer);
-  }, [onFinish]);
+  if (!mounted) return null;
 
   return (
     <div
+      aria-hidden="true"
       className={`
-        fixed inset-0 z-50
+        fixed inset-0 z-[1000]
         flex items-center justify-center
         bg-rose-50
-        from-slate-100 via-stone-100 to-stone-50
-        transition-opacity duration-1000
+        transition-opacity duration-700
+        motion-reduce:transition-none
         ${visible ? 'opacity-100' : 'opacity-0 pointer-events-none'}
       `}
     >
-      <div className="text-center text-white">
-        <img
-            src={logo.src}
-            alt="早春の陣ロゴ"
-            className="w-48 md:w-64 mx-auto"
-        />
-      </div>
+      <img
+          src={logo.src}
+          alt="早春の陣ロゴ"
+          fetchPriority="high"
+          className="block w-48 md:w-64 h-auto"
+      />
     </div>
   );
 }
