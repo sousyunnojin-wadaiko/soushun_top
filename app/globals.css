@@ -1,18 +1,36 @@
 @import "tailwindcss";
 
+:root {
+  /* Colors */
+  --background: #f4f2f3;
+  --foreground: #222222;
+
+  /* Fonts */
+  --font-default: var(--font-hina-mincho), serif;
+
+  /* Layout */
+  --header-height: 80px;
+  --content-max-width: 1200px;
+}
 
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-default);
+  --font-mono: monospace;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: var(--header-height);
 }
 
 body {
+  margin: 0;
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-default);
 }
 
 .writing-mode-vertical {
@@ -20,10 +38,15 @@ body {
   text-orientation: upright;
 }
 
-
 .ruby-title rt {
   font-size: 0.9rem;
   letter-spacing: 0.2em;
   position: relative;
   left: 14px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
 }

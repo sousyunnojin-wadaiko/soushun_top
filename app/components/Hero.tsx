@@ -2,7 +2,6 @@
 
 import Image from "next/image";
 import { useEffect, useState} from "react";
-import { kaisei, mincho, hinaMincho } from '@/app/fonts';
 import { ChevronDown } from "lucide-react";
 
 import hero1 from '@/public/image/heros/hero_01.webp';
@@ -67,7 +66,7 @@ export function Hero() {
       <div className="relative z-20 h-full flex flex-col items-center justify-center px-4 text-white">
         <div className="text-center space-y-8 max-w-4xl">
           <div className='flex justify-center flex-wrap py-4 gap-4'>
-            <div className={`${hinaMincho.className} text-[6vh] tracking-wider writing-mode-vertical`}>
+            <div className="text-[6vh] tracking-wider writing-mode-vertical">
               {chars.map((char, index) => (
                 <span
                   key={index}

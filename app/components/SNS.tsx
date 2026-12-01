@@ -1,7 +1,6 @@
 "use client";
 
 import Script from "next/script";
-import { kaisei, mincho, hinaMincho } from '@/app/fonts';
 import { useCallback, useEffect } from "react";
 
 declare global {
@@ -54,7 +53,7 @@ export function SNS({ instagramUrl, xUrl }: SNSProps) {
   return (
     <section
       id="sns"
-      className={`${hinaMincho.className} relative overflow-hidden py-20 px-4 md:px-8`}
+      className="relative overflow-hidden py-20 px-4 md:px-8"
     >
       {/* 左上の雲 */}
       <img

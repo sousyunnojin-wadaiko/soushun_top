@@ -1,6 +1,3 @@
-import Image from "next/image";
-import { kaisei, mincho, hinaMincho } from '@/app/fonts';
-
 function Keep({ children }: { children: React.ReactNode }) {
   return <span className="inline-block">{children}</span>;
 }
@@ -9,11 +6,11 @@ export function Performer() {
   return (
     <section id="performer" className="relative overflow-hidden">
       <div className="max-w-6xl mx-auto px-4 md:px-8 pt-20">
-        <h2 className={`${hinaMincho.className} text-center text-4xl md:text-5xl tracking-[0.12em] text-[#9b4650] mb-20`}>
+        <h2 className="text-center text-4xl md:text-5xl tracking-[0.12em] text-[#9b4650] mb-20">
           出演団体
         </h2>
 
-        <div className={`${hinaMincho.className} max-w-6xl mx-auto px-4 md:px-8`}>
+        <div className="max-w-6xl mx-auto px-4 md:px-8">
           <div className="grid md:grid-cols-[1fr_auto_1fr] gap-16 items-stretch">
             {/* つるかめ紹介 */}
             <div className="pt-2">
