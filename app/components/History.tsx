@@ -3,7 +3,6 @@
 import useEmblaCarousel from "embla-carousel-react";
 import Autoplay from "embla-carousel-autoplay";
 import Image from "next/image";
-import { kaisei, mincho, hinaMincho } from '@/app/fonts';
 import { useEffect } from "react";
 
 function Keep({ children }: { children: React.ReactNode }) {
@@ -78,7 +77,7 @@ export function History() {
   }, [emblaApi]);
 
   return (
-    <section id="history" className={`${hinaMincho.className} bg-[#f7f5f5] py-20`}>
+    <section id="history" className="bg-[#f7f5f5] py-20">
       <div className="max-w-9/10 mx-auto bg-gradient-to-b from-[#b71e39] via-[#d65a74] to-[#f7f5f5]">
         <div className="grid md:grid-cols-[260px_1fr] gap-12 md:gap-20 mb-10 pt-2 pl-2 md:pt-15 md:pl-20">
         <h2 className="text-[#cccccc] text-4xl md:text-5xl leading-[1.6] tracking-[0.18em]">

@@ -1,5 +1,4 @@
 import Image from "next/image";
-import { kaisei, mincho, hinaMincho } from '@/app/fonts';
 
 const nexteventpage = "https://26th-soushun-web.vercel.app/"; //特設ページができたら、ここにURLを入れてください
 const previouseventpage = "https://25th-soushun.vercel.app/";
@@ -24,7 +23,7 @@ export function About() {
       />
       <div className="relative z-10 max-w-5xl mx-auto px-4 md:px-8 pt-10">
         <div className="grid md:grid-cols-2 items-start">
-          <div className={`${hinaMincho.className} text-md md:text-lg leading-relaxed space-y-5 pt-8]`}>
+          <div className="text-md md:text-lg leading-relaxed space-y-5 pt-8]">
             <p className="leading-[3] tracking-[0.1em]">
               <span className="block">
               和太鼓「早春の陣」は、<br />
@@ -57,7 +56,7 @@ export function About() {
       </div>
       <div className="max-w-7xl mx-auto px-4 md:px-8 pt-10">
         <div>
-          <h2 className={`${hinaMincho.className} text-center text-4xl md:text-5xl tracking-[0.12em] text-[#9b4650] mb-20`}>
+          <h2 className="text-center text-4xl md:text-5xl tracking-[0.12em] text-[#9b4650] mb-20">
             公演について
           </h2>
         </div>
@@ -65,7 +64,7 @@ export function About() {
 
       <div className="relative mb-20">
         {/* 左側のコンテンツ */}
-        <div className={`${hinaMincho.className} max-w-7xl mx-auto px-4 md:px-8`}>
+        <div className="max-w-7xl mx-auto px-4 md:px-8">
           <div className="lg:w-[45%] flex justify-center">
             <div className="w-[90%] max-w-xl">
               {/* 開催日時 */}

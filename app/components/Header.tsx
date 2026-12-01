@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useState, type MouseEvent } from "react";
-import { hinaMincho } from "@/app/fonts";
 import styles from "./Header.module.css";
 
 // ナビゲーション項目（Astro版と統一）
@@ -91,7 +90,7 @@ export function Header() {
   return (
     <header
       id="header"
-      className={`${hinaMincho.className} ${styles.header} ${isScrolled || isMobileMenuOpen ? styles.solid : ""}`}
+      className={`${styles.header} ${isScrolled || isMobileMenuOpen ? styles.solid : ""}`}
     >
       <div className={styles.inner}>
         {/* ロゴ */}
