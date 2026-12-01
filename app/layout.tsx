@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { hinaMincho } from "./fonts";
+import { Header } from "./components/Header";
+import { Footer } from "./components/Footer";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -18,7 +20,9 @@ export default function RootLayout({
   return (
     <html lang="ja" className={hinaMincho.variable}>
         <body className="antialiased">
+          <Header />
           {children}
+          <Footer />
         </body>
         <meta name="google-site-verification" content="2jyt-F18jfOVEsY_lvjz5MGUR7LsfwGm8JzqcFk8j2E" />
     </html>

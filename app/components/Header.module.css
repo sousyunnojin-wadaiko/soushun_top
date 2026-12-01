@@ -1,6 +1,7 @@
 .header {
   position: fixed;
   top: 0;
+  left: 0;
   z-index: 50;
   width: 100%;
   color: #eeeef4;
@@ -10,9 +11,6 @@
   letter-spacing: normal;
   background: linear-gradient(to bottom, rgb(0 0 0 / 80%), rgb(0 0 0 / 40%), transparent);
   transition: background 300ms;
-  /* Keep the closed mobile menu inside the header's clipping area. */
-  overflow-x: clip;
-  overflow-y: visible;
 }
 
 .solid {
@@ -92,13 +90,15 @@
   gap: 20px;
   padding: 24px;
   background: rgb(0 0 0 / 80%);
+  opacity: 0;
   pointer-events: none;
   visibility: hidden;
   transform: translateX(100%);
-  transition: transform 300ms ease-in-out, visibility 300ms;
+  transition: transform 300ms ease-in-out, opacity 300ms ease-in-out, visibility 300ms;
 }
 
 .visible {
+  opacity: 1;
   pointer-events: auto;
   visibility: visible;
   transform: translateX(0);
@@ -107,4 +107,12 @@
 @media (min-width: 1110px) {
   .desktopNav { display: flex; }
   .menuButton, .mobileMenu { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .header,
+  .menuButton span,
+  .mobileMenu {
+    transition: none;
+  }
 }
