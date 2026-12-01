@@ -17,6 +17,7 @@ export function Opening() {
 
     const finishTimer = setTimeout(() => {
       setMounted(false);
+      window.dispatchEvent(new Event('opening-complete'));
     }, DISPLAY_DURATION + FADE_DURATION);
 
     return () => {
