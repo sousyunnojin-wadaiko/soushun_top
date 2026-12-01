@@ -1,3 +1,5 @@
+import { Suspense } from "react";
+
 import { Opening } from "./components/Opening";
 import { Header } from "./components/Header";
 import { Hero } from "./components/Hero";
@@ -13,12 +15,23 @@ export default function Home() {
       <Opening />
       <Header />
 
-      <main id="top" className="relative px-0 min-h-screen">
+      <main id="top" className="relative min-h-screen">
         <Hero />
         <About />
         <Performer />
         <History />
-        <SNSSection />
+
+        <Suspense
+          fallback={
+            <section
+              id="sns"
+              className="min-h-[500px] py-20"
+              aria-busy="true"
+            />
+          }
+        >
+          <SNSSection />
+        </Suspense>
       </main>
 
       <Footer />

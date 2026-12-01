@@ -1,9 +1,12 @@
+import "server-only";
+
 export type SnsUrls = {
   instagram: string;
   x: string;
 };
 
-const GAS_URL = "https://script.google.com/macros/s/AKfycbyiUPMIaF7rPNLrwI7uHtOPpHES79GlpVd5xRsU12gpgHP01171VKLkdrKsFs028zg/exec";
+const CACHE_DURATION = 300;
+const FETCH_TIMEOUT = 5000;
 
 export const DEFAULT_SNS_URLS: SnsUrls = {
   instagram:
@@ -13,7 +16,7 @@ export const DEFAULT_SNS_URLS: SnsUrls = {
 };
 
 /**
- * URLが想定したSNSの投稿URLかを簡単に確認する
+ * Instagramの投稿URLかを確認する
  */
 function isValidInstagramUrl(value: unknown): value is string {
   if (typeof value !== "string") {
@@ -24,6 +27,7 @@ function isValidInstagramUrl(value: unknown): value is string {
     const url = new URL(value);
 
     return (
+      url.protocol === "https:" &&
       ["www.instagram.com", "instagram.com"].includes(url.hostname) &&
       (url.pathname.startsWith("/p/") ||
         url.pathname.startsWith("/reel/") ||
@@ -34,6 +38,9 @@ function isValidInstagramUrl(value: unknown): value is string {
   }
 }
 
+/**
+ * Xの投稿URLかを確認する
+ */
 function isValidXUrl(value: unknown): value is string {
   if (typeof value !== "string") {
     return false;
@@ -43,9 +50,11 @@ function isValidXUrl(value: unknown): value is string {
     const url = new URL(value);
 
     return (
+      url.protocol === "https:" &&
       ["x.com", "www.x.com", "twitter.com", "www.twitter.com"].includes(
-        url.hostname,
-      ) && url.pathname.includes("/status/")
+        url.hostname
+      ) &&
+      url.pathname.includes("/status/")
     );
   } catch {
     return false;
@@ -55,15 +64,24 @@ function isValidXUrl(value: unknown): value is string {
 /**
  * GASからInstagramとXの投稿URLを取得する
  *
- * GASでエラーが発生した場合やURLが不正な場合は、
- * DEFAULT_SNS_URLSを使用する。
+ * 取得結果はNext.jsのData Cacheで管理する。
+ * 通信失敗時にはデフォルトURLを使用する。
  */
 export async function getSnsUrls(): Promise<SnsUrls> {
+  const gasUrl = process.env.GAS_URL;
+
+  if (!gasUrl) {
+    console.warn("GAS_URLが設定されていません。");
+    return DEFAULT_SNS_URLS;
+  }
+
   try {
-    console.log("GASからSNS URLを取得中...");
-    const response = await fetch(GAS_URL, {
+    const response = await fetch(gasUrl, {
       method: "GET",
-      cache: "no-store",
+      next: {
+        revalidate: CACHE_DURATION,
+      },
+      signal: AbortSignal.timeout(FETCH_TIMEOUT),
     });
 
     if (!response.ok) {
